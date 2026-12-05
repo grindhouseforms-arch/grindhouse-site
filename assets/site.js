@@ -7,7 +7,7 @@ const EMBLEM = "/images/the-grindhouse-emblem.webp";
 const ABOUT_PHOTO = "/images/chris-harrison-sports-photographer-lovell-wyoming.webp";
 const IMG = { p11:"/images/football-stiff-arm-game-action.webp", p12:"/images/football-sideline-battle.webp", p13:"/images/football-matchup-at-dusk.webp", p9:"/images/basketball-pull-up-jump-shot.webp", p10:"/images/dance-portrait-center-stage.webp", p7:"/images/volleyball-block-at-the-net.webp", p8:"/images/volleyball-dig-game-action.webp", p6:"/images/basketball-jump-shot-over-defender.webp", p5:"/images/basketball-layup-game-action.webp", p4:"/images/basketball-sports-portrait-black-and-white.webp", p1:"/images/football-senior-portrait-smoke-helmet.webp", p2:"/images/football-senior-athlete-portrait-powder-burst.webp", p3:"/images/football-senior-portrait-stadium-lights.webp", p14:"/images/motocross-rider-airborne.webp", p15:"/images/football-turn-the-corner-game-action.webp", p16:"/images/football-call-it-out-sideline.webp" };
 const CONFIG = {
-  version: "v2.7", // site version: bump with every update
+  version: "v2.8", // site version: bump with every update
   brand: "The Grindhouse",
   brandSub: "Sports Photography",
   logoSrc: LOGO,
@@ -213,7 +213,7 @@ function brandHTML(){
     : `<span class="word">${esc(CONFIG.brand)}<small>${esc(CONFIG.brandSub)}</small></span>`;
 }
 
-function wmHTML(){ const w = CONFIG.logoSrc || CONFIG.emblemSrc; return w ? `<img src="${w}" alt="" width="${w===CONFIG.logoSrc?833:220}" height="${w===CONFIG.logoSrc?701:220}" draggable="false">` : `© ${esc(CONFIG.brand)}`; }
+function wmHTML(){ const w = CONFIG.logoSrc || CONFIG.emblemSrc; return w ? (w===CONFIG.logoSrc ? `<img src="${w.replace(/\.webp$/, "-200.webp")}" alt="" width="200" height="168" draggable="false">` : `<img src="${w}" alt="" width="220" height="220" draggable="false">`) : `© ${esc(CONFIG.brand)}`; }
 const DIMS = {"/images/soc-instagram.png": [128, 128], "/images/football-sideline-battle.webp": [619, 1100], "/images/football-matchup-at-dusk.webp": [620, 1100], "/images/favicon.png": [64, 64], "/images/chris-harrison-sports-photographer-lovell-wyoming.webp": [527, 1100], "/images/motocross-rider-airborne.webp": [1024, 1024], "/images/soc-tiktok.png": [128, 128], "/images/basketball-jump-shot-over-defender.webp": [589, 1100], "/images/basketball-pull-up-jump-shot.webp": [619, 1100], "/images/soc-facebook.png": [128, 128], "/images/volleyball-block-at-the-net.webp": [687, 1100], "/images/football-stiff-arm-game-action.webp": [690, 1100], "/images/the-grindhouse-sports-photography-logo.webp": [833, 701], "/images/football-turn-the-corner-game-action.webp": [682, 1100], "/images/football-call-it-out-sideline.webp": [619, 1100], "/images/basketball-layup-game-action.webp": [619, 1100], "/images/apple-touch-icon.png": [180, 180], "/images/dance-portrait-center-stage.webp": [734, 1100], "/images/football-senior-portrait-smoke-helmet.webp": [619, 1100], "/images/the-grindhouse-emblem.webp": [220, 220], "/images/football-senior-portrait-stadium-lights.webp": [620, 1100], "/images/basketball-sports-portrait-black-and-white.webp": [880, 1100], "/images/volleyball-dig-game-action.webp": [755, 1100], "/images/football-senior-athlete-portrait-powder-burst.webp": [618, 1100]};
 function tileImg(item, el, eager){
   if(!item.src) return;
@@ -753,7 +753,7 @@ function renderPricing(){
 
 /* ---------- Init ---------- */
 function init(){
-  $("#brandLink").innerHTML = brandHTML(); $("#footBrand").innerHTML = CONFIG.logoSrc ? `<img src="${CONFIG.logoSrc}" alt="${esc(CONFIG.brand + " " + CONFIG.brandSub)}" width="833" height="701" draggable="false">` : brandHTML();
+  $("#brandLink").innerHTML = brandHTML(); $("#footBrand").innerHTML = CONFIG.logoSrc ? `<img src="${CONFIG.logoSrc.replace(/\.webp$/, "-480.webp")}" alt="${esc(CONFIG.brand + " " + CONFIG.brandSub)}" width="480" height="404" loading="lazy" draggable="false">` : brandHTML();
   $("#footTag").textContent = CONFIG.tagline;
   $("#heroLogo").src = CONFIG.logoSrc; $("#heroLogo").hidden = !CONFIG.logoSrc;
   $("#copyLine").textContent = `© ${new Date().getFullYear()} ${CONFIG.brand} ${CONFIG.brandSub} · ${CONFIG.version}`;
