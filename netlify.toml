@@ -1,0 +1,62 @@
+# The Grindhouse Sports Photography v2.5
+[[redirects]]
+  from = "https://www.thegrindhousephoto.com/*"
+  to = "https://thegrindhousephoto.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://www.thegrindhousephoto.com/*"
+  to = "https://thegrindhousephoto.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "http://thegrindhousephoto.com/*"
+  to = "https://thegrindhousephoto.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/shop/*"
+  to = "/prints/"
+  status = 301
+[[redirects]]
+  from = "/pricing/*"
+  to = "/prints/"
+  status = 301
+[[redirects]]
+  from = "/seniors/*"
+  to = "/senior-sessions/"
+  status = 301
+[[redirects]]
+  from = "/teams/*"
+  to = "/team-photos/"
+  status = 301
+[[redirects]]
+  from = "/gallery/*"
+  to = "/client-galleries/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+[[headers]]
+  for = "/galleries/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"

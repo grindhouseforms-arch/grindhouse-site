@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /galleries/
+Disallow: /client-galleries/
+
+Sitemap: https://thegrindhousephoto.com/sitemap.xml
