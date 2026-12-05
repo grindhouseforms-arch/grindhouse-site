@@ -7,7 +7,7 @@ const EMBLEM = "/images/the-grindhouse-emblem.webp";
 const ABOUT_PHOTO = "/images/chris-harrison-sports-photographer-lovell-wyoming.webp";
 const IMG = { p11:"/images/football-stiff-arm-game-action.webp", p12:"/images/football-sideline-battle.webp", p13:"/images/football-matchup-at-dusk.webp", p9:"/images/basketball-pull-up-jump-shot.webp", p10:"/images/dance-portrait-center-stage.webp", p7:"/images/volleyball-block-at-the-net.webp", p8:"/images/volleyball-dig-game-action.webp", p6:"/images/basketball-jump-shot-over-defender.webp", p5:"/images/basketball-layup-game-action.webp", p4:"/images/basketball-sports-portrait-black-and-white.webp", p1:"/images/football-senior-portrait-smoke-helmet.webp", p2:"/images/football-senior-athlete-portrait-powder-burst.webp", p3:"/images/football-senior-portrait-stadium-lights.webp", p14:"/images/motocross-rider-airborne.webp", p15:"/images/football-turn-the-corner-game-action.webp", p16:"/images/football-call-it-out-sideline.webp" };
 const CONFIG = {
-  version: "v2.5", // site version: bump with every update
+  version: "v2.6", // site version: bump with every update
   brand: "The Grindhouse",
   brandSub: "Sports Photography",
   logoSrc: LOGO,
