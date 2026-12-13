@@ -775,6 +775,14 @@ function init(){
   $("#bookForm").addEventListener("submit", handleSubmit);
   $("#contactForm").addEventListener("submit", handleSubmit);
   try{
+    const rs = document.getElementById("reviewsSlot");
+    if(rs && (CONFIG.reviews.length || CONFIG.googleReviewUrl)) rs.outerHTML = `<section class="block" id="reviews" hidden>
+  <div class="wrap stack" style="gap:28px">
+    <div class="stack" style="gap:8px"><span class="eyebrow">From Parents and Coaches</span><h2>Reviews</h2></div>
+    <div class="reviews" id="reviewGrid"></div>
+    <a class="btn" id="reviewBtn" href="#" hidden style="align-self:flex-start">Leave a Google Review</a>
+  </div>
+</section>`;
     if(CONFIG.reviews.length){ $("#reviewGrid").innerHTML = CONFIG.reviews.map(r => `<blockquote class="review"><div class="stars">★★★★★</div><p>${esc(r.text)}</p><cite>${esc(r.name)}${r.sport ? " · " + esc(r.sport) : ""}</cite></blockquote>`).join(""); $("#reviews").hidden = false; }
     if(CONFIG.googleReviewUrl){ const rb = $("#reviewBtn"); rb.href = CONFIG.googleReviewUrl; rb.target = "_blank"; rb.rel = "noopener"; rb.hidden = false; $("#reviews").hidden = false; }
   }catch(e){ console.error(e); }
