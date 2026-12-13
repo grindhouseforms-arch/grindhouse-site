@@ -25,12 +25,10 @@
 <meta name="twitter:image" content="https://thegrindhousephoto.com/images/og-the-grindhouse-sports-photography.jpg">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=Big+Shoulders+Stencil+Display:wght@800;900&amp;family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=Big+Shoulders+Stencil+Display:wght@800;900&amp;family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=Big+Shoulders+Stencil+Display:wght@800;900&amp;family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@500;600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=2.8">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/big-shoulders-display.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-600.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2.9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thegrindhousephoto.com/#website","url":"https://thegrindhousephoto.com/","name":"The Grindhouse Sports Photography","publisher":{"@id":"https://thegrindhousephoto.com/#business"}},{"@type":["ProfessionalService","LocalBusiness"],"@id":"https://thegrindhousephoto.com/#business","name":"The Grindhouse Sports Photography","url":"https://thegrindhousephoto.com/","logo":"https://thegrindhousephoto.com/images/the-grindhouse-sports-photography-logo.webp","image":"https://thegrindhousephoto.com/images/og-the-grindhouse-sports-photography.jpg","description":"Sports photography in Lovell, Wyoming. Game action, athlete portraits, senior sessions, and team days across the Big Horn Basin. Book today.","telephone":"+1-307-272-0931","email":"Chris.Harrison@TheGrindhousePhoto.com","priceRange":"$25 to $300","address":{"@type":"PostalAddress","addressLocality":"Lovell","addressRegion":"WY","postalCode":"82431","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":44.8375,"longitude":-108.3893},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"15:00"}],"areaServed":[{"@type":"City","name":"Lovell, WY"},{"@type":"City","name":"Powell, WY"},{"@type":"City","name":"Cody, WY"},{"@type":"City","name":"Greybull, WY"},{"@type":"City","name":"Basin, WY"},{"@type":"City","name":"Worland, WY"},{"@type":"City","name":"Star Valley, WY"},{"@type":"AdministrativeArea","name":"Big Horn Basin"},{"@type":"State","name":"Montana"}],"sameAs":["https://www.instagram.com/thegrindhousephoto","https://www.tiktok.com/@thegrindhousephoto","https://www.facebook.com/TheGrindhousePhoto"],"founder":{"@id":"https://thegrindhousephoto.com/#chris"}},{"@type":"WebPage","@id":"https://thegrindhousephoto.com/pay/#webpage","url":"https://thegrindhousephoto.com/pay/","name":"Pay a Sitting Fee | The Grindhouse","description":"Pay your sitting fee, parent package, or invoice securely for The Grindhouse Sports Photography. Checkout by PayPal, Venmo, or card. No card entry here.","isPartOf":{"@id":"https://thegrindhousephoto.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thegrindhousephoto.com/"},{"@type":"ListItem","position":2,"name":"Pay","item":"https://thegrindhousephoto.com/pay/"}]}]}</script>
 </head>
 <body data-page="pay">
@@ -38,7 +36,7 @@
 <div id="app">
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/" id="brandLink"></a>
+    <a class="brand" href="/" id="brandLink"><img src="/images/the-grindhouse-emblem.webp" alt="" width="220" height="220" draggable="false"><span class="word">The Grindhouse<small>Sports Photography</small></span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="/">Home</a>
@@ -61,14 +59,62 @@
     <div class="wrap stack" style="gap:28px">
       <div class="stack" style="gap:8px"><span class="eyebrow">Payments</span><h1>Pay a Sitting Fee</h1>
       <p>Pick your session below to pay securely. You will be taken to a secure checkout page. Card details are never entered on this site.</p></div>
-      <div class="packages" id="payPackages"></div>
+      <div class="packages" id="payPackages"><article class="pkg" id="athlete">
+    
+    <h2 class="h3">Athlete Portrait Session</h2>
+    <div class="price">$175<small>sitting fee</small></div>
+    <span class="exif">45 min</span>
+    <p>One athlete, in uniform, on location at your field or gym.</p><ul><li>30 edited digital images included</li><li>Up to 3 poses or setups</li><li>Action and posed shots</li><li>Private online gallery</li><li>Ready for recruiting profiles</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/2G4XJ5EREKVL8" data-pay="athlete" target="_blank" rel="noopener">Pay $175</a></div></article><article class="pkg featured" id="senior">
+    <span class="tag">Most Booked</span>
+    <h2 class="h3">Senior Athlete Session</h2>
+    <div class="price">$250<small>sitting fee</small></div>
+    <span class="exif">90 min</span>
+    <p>The senior season session. Uniform plus casual looks, two locations.</p><ul><li>30 edited digital images included</li><li>Two locations</li><li>Uniform and casual outfits</li><li>Banner and poster ready crops</li><li>Private online gallery</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/2QBEJDLCT8Y84" data-pay="senior" target="_blank" rel="noopener">Pay $250</a></div></article><article class="pkg" id="game">
+    
+    <h2 class="h3">Game Coverage</h2>
+    <div class="price">$250<small>sitting fee</small></div>
+    <span class="exif">Full game</span>
+    <p>Live action coverage of one game, focused on your athlete or the whole team.</p><ul><li>Full game, start to finish</li><li>48 hour sneak peeks</li><li>Edited action gallery</li><li>Jersey number focus on request</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/HT2UHCY2XWABS" data-pay="game" target="_blank" rel="noopener">Pay $250</a></div></article><article class="pkg" id="team">
+    
+    <h2 class="h3">Team and League Day</h2>
+    <div class="price">$300<small>sitting fee</small></div>
+    <span class="exif">Half day</span>
+    <p>Team photos, individual photos, and trading card style shots for the whole roster.</p><ul><li>Team group photo</li><li>Individual photos per player</li><li>Parent packages from $25 per player</li><li>Coach and banner photos</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/6VNTEAVXGG5ZY" data-pay="team" target="_blank" rel="noopener">Pay $300</a></div></article></div>
     </div>
   </section>
   <section class="block">
     <div class="wrap stack" style="gap:28px">
       <div class="stack" style="gap:8px"><span class="eyebrow">Team Day Families</span><h2>Pay for a Parent Package</h2>
       <p>Enter your athlete's name, team, and jersey number at checkout so I can match your order.</p></div>
-      <div class="packages" id="payParentPackages"></div>
+      <div class="packages" id="payParentPackages"><article class="pkg" id="pp_rookie">
+    
+    <h2 class="h3">Rookie</h2>
+    <div class="price">$25<small>per player</small></div>
+    
+    <p>The essentials, ready to share.</p><ul><li>1 edited individual digital image</li><li>Team photo digital file</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/79ZNJJEJASLAC" data-pay="pp_rookie" target="_blank" rel="noopener">Pay $25</a></div></article><article class="pkg" id="pp_starter">
+    
+    <h2 class="h3">Starter</h2>
+    <div class="price">$45<small>per player</small></div>
+    
+    <p>Digital files plus a print for the wall.</p><ul><li>3 edited individual digital images</li><li>Team photo digital file</li><li>One 8x10 print (individual or team)</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/U677WXMMX8JAG" data-pay="pp_starter" target="_blank" rel="noopener">Pay $45</a></div></article><article class="pkg featured" id="pp_mvp">
+    <span class="tag">Best Value</span>
+    <h2 class="h3">MVP</h2>
+    <div class="price">$69<small>per player</small></div>
+    
+    <p>Every shot of your athlete, plus the fan favorites.</p><ul><li>All edited images of your athlete (digital)</li><li>Team photo digital file</li><li>One 8x10 print</li><li>Set of 8 trading cards</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/Y8EKWTDSU43DU" data-pay="pp_mvp" target="_blank" rel="noopener">Pay $69</a></div></article><article class="pkg" id="pp_allstar">
+    
+    <h2 class="h3">All-Star</h2>
+    <div class="price">$99<small>per player</small></div>
+    
+    <p>The complete season keepsake.</p><ul><li>Everything in MVP</li><li>One 11x14 individual print</li><li>8x10 memory mate (team and individual together)</li><li>3.5x5 magnet</li></ul>
+    <div class="actions"><a class="btn primary" href="https://www.paypal.com/ncp/payment/QM6HU8BEMUMMJ" data-pay="pp_allstar" target="_blank" rel="noopener">Pay $99</a></div></article></div>
     </div>
   </section>
   <section class="block">
@@ -93,15 +139,15 @@
   <div class="wrap">
     <div class="foot">
       <div class="stack" style="gap:12px">
-        <a class="brand" href="/" id="footBrand"></a>
-        <p id="footTag" style="font-size:.95rem"></p>
+        <a class="brand" href="/" id="footBrand"><img src="/images/the-grindhouse-sports-photography-logo-480.webp" alt="The Grindhouse Sports Photography" width="480" height="404" loading="lazy" draggable="false"></a>
+        <p id="footTag" style="font-size:.95rem">Action, athlete, and team photography out of Lovell, Wyoming. Every play, every moment.</p>
         <p class="nap">The Grindhouse Sports Photography<br>Lovell, Wyoming 82431<br><a href="tel:3072720931">307-272-0931</a><br>Serving the Big Horn Basin and southern Montana</p>
       </div>
       <div><h2 class="fh">Explore</h2><ul><li><a href="/portfolio/">Portfolio</a></li><li><a href="/sessions/">Sessions</a></li><li><a href="/senior-sessions/">Senior Sessions</a></li><li><a href="/team-photos/">Team Photos</a></li><li><a href="/blog/">Blog</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
       <div><h2 class="fh">Clients</h2><ul><li><a href="/client-galleries/">Client Galleries</a></li><li><a href="/prints/">Print Shop</a></li><li><a href="/book/">Book a Session</a></li><li><a href="/pay/">Pay a Sitting Fee</a></li><li><a href="https://www.paypal.com/ncp/payment/N37NMWEP8HSMN" data-ext="invoicePayUrl" data-ext-name="invoice payment page">Pay an Invoice</a></li><li><a href="/policies/">Policies</a></li></ul></div>
-      <div><h2 class="fh">Connect</h2><ul id="footSocial"><li><a href="/contact/">Contact</a></li><li><a href="https://wyomingnomad.com" data-ext="portraitSiteUrl" data-ext-name="Portrait Sessions website">Portrait Sessions</a></li></ul></div>
+      <div><h2 class="fh">Connect</h2><ul id="footSocial"><li data-gen=""><a href="tel:3072720931">307-272-0931</a></li><li data-gen=""><a href="mailto:Chris.Harrison@TheGrindhousePhoto.com" style="overflow-wrap:anywhere">Chris.Harrison@TheGrindhousePhoto.com</a></li><li data-gen="" style="color:var(--fg-mute)">Lovell, Wyoming</li><li><a href="/contact/">Contact</a></li><li><a href="https://wyomingnomad.com" data-ext="portraitSiteUrl" data-ext-name="Portrait Sessions website" target="_blank" rel="noopener">Portrait Sessions</a></li><li data-gen=""><span class="soc-row"><a class="soc" href="https://www.tiktok.com/@thegrindhousephoto" data-soc="TikTok" aria-label="The Grindhouse on TikTok" title="TikTok" target="_blank" rel="noopener"><i class="soc-ic" style="--ic:url(/images/soc-tiktok.png)"></i></a><a class="soc" href="https://www.instagram.com/thegrindhousephoto" data-soc="Instagram" aria-label="The Grindhouse on Instagram" title="Instagram" target="_blank" rel="noopener"><i class="soc-ic" style="--ic:url(/images/soc-instagram.png)"></i></a><a class="soc" href="https://www.facebook.com/TheGrindhousePhoto" data-soc="Facebook" aria-label="The Grindhouse on Facebook" title="Facebook" target="_blank" rel="noopener"><i class="soc-ic" style="--ic:url(/images/soc-facebook.png)"></i></a></span></li></ul></div>
     </div>
-    <div class="copy"><span id="copyLine"></span><span>All images protected. Do not copy or reproduce.</span></div>
+    <div class="copy"><span id="copyLine">© 2026 The Grindhouse Sports Photography · v2.9</span><span>All images protected. Do not copy or reproduce.</span></div>
   </div>
 </footer>
 </div>
@@ -159,6 +205,6 @@
 <div class="toast" id="toast" hidden></div>
 <button class="setup-btn" id="setupBtn" hidden>Setup Checklist</button>
 
-<script src="/assets/site.js?v=2.8" defer></script>
+<script src="/assets/site.js?v=2.9" defer></script>
 </body>
 </html>

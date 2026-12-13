@@ -7,7 +7,7 @@ const EMBLEM = "/images/the-grindhouse-emblem.webp";
 const ABOUT_PHOTO = "/images/chris-harrison-sports-photographer-lovell-wyoming.webp";
 const IMG = { p11:"/images/football-stiff-arm-game-action.webp", p12:"/images/football-sideline-battle.webp", p13:"/images/football-matchup-at-dusk.webp", p9:"/images/basketball-pull-up-jump-shot.webp", p10:"/images/dance-portrait-center-stage.webp", p7:"/images/volleyball-block-at-the-net.webp", p8:"/images/volleyball-dig-game-action.webp", p6:"/images/basketball-jump-shot-over-defender.webp", p5:"/images/basketball-layup-game-action.webp", p4:"/images/basketball-sports-portrait-black-and-white.webp", p1:"/images/football-senior-portrait-smoke-helmet.webp", p2:"/images/football-senior-athlete-portrait-powder-burst.webp", p3:"/images/football-senior-portrait-stadium-lights.webp", p14:"/images/motocross-rider-airborne.webp", p15:"/images/football-turn-the-corner-game-action.webp", p16:"/images/football-call-it-out-sideline.webp" };
 const CONFIG = {
-  version: "v2.8", // site version: bump with every update
+  version: "v2.9", // site version: bump with every update
   brand: "The Grindhouse",
   brandSub: "Sports Photography",
   logoSrc: LOGO,
@@ -225,7 +225,7 @@ function tile(item, idx, onOpen){
   const b = document.createElement("button");
   b.className = "tile"; b.type = "button"; b.dataset.idx = idx;
   b.setAttribute("aria-label", `${item.title}, ${item.sport} · ${item.exif}. Open larger view`);
-  const img = document.createElement("div"); img.className = "img"; bgFor(item, img); tileImg(item, img, idx === CONFIG.heroIndex);
+  const img = document.createElement("div"); img.className = "img"; if(!item.src) bgFor(item, img); tileImg(item, img, idx === CONFIG.heroIndex);
   b.append(img);
   b.insertAdjacentHTML("beforeend", `<span class="wm">${wmHTML()}</span><span class="cap"><strong>${esc(item.title)}</strong> <span class="exif">${esc(item.sport)} · ${esc(item.exif)}</span></span><span class="shield"></span>`);
   b.addEventListener("click", () => (onOpen || openLB)(idx));
@@ -421,9 +421,9 @@ function renderContact(){
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Selected. Press copy");
     });
   }));
-  const fs = $("#footSocial");
-  fs.insertAdjacentHTML("afterbegin", `<li><a href="tel:${CONFIG.phone.replace(/[^0-9]/g,"")}">${esc(CONFIG.phone)}</a></li><li><a href="mailto:${esc(CONFIG.email)}" style="overflow-wrap:anywhere">${esc(CONFIG.email)}</a></li><li style="color:var(--fg-mute)">${esc(CONFIG.serviceArea)}</li>`);
-  if(socialIconsHTML()) fs.insertAdjacentHTML("beforeend", `<li>${socialIconsHTML()}</li>`);
+  const fs = $("#footSocial"); fs.querySelectorAll("[data-gen]").forEach(n => n.remove());
+  fs.insertAdjacentHTML("afterbegin", `<li data-gen><a href="tel:${CONFIG.phone.replace(/[^0-9]/g,"")}">${esc(CONFIG.phone)}</a></li><li data-gen><a href="mailto:${esc(CONFIG.email)}" style="overflow-wrap:anywhere">${esc(CONFIG.email)}</a></li><li data-gen style="color:var(--fg-mute)">${esc(CONFIG.serviceArea)}</li>`);
+  if(socialIconsHTML()) fs.insertAdjacentHTML("beforeend", `<li data-gen>${socialIconsHTML()}</li>`);
   $$("[data-soc]").forEach(a => setupLink(a, CONFIG.social[a.dataset.soc], `${a.dataset.soc} page`));
 }
 
@@ -757,8 +757,8 @@ function init(){
   $("#footTag").textContent = CONFIG.tagline;
   $("#heroLogo").src = CONFIG.logoSrc; $("#heroLogo").hidden = !CONFIG.logoSrc;
   $("#copyLine").textContent = `© ${new Date().getFullYear()} ${CONFIG.brand} ${CONFIG.brandSub} · ${CONFIG.version}`;
-  const hero = CONFIG.gallery[CONFIG.heroIndex]; const ht = tile(hero, CONFIG.heroIndex); ht.classList.add("hero-photo","protected"); ht.id = "heroShot"; const hs = document.getElementById("heroSlot"); if(hs) hs.replaceWith(ht);
-  const fg = $("#featureGrid"); CONFIG.gallery.forEach((g,i) => g.featured && fg.append(tile(g,i)));
+  const hero = CONFIG.gallery[CONFIG.heroIndex]; const ht = tile(hero, CONFIG.heroIndex); ht.classList.add("hero-photo","protected"); ht.id = "heroShot"; const hs = document.getElementById("heroSlot") || document.getElementById("heroShot"); if(hs) hs.replaceWith(ht);
+  const fg = $("#featureGrid"); fg.innerHTML = ""; CONFIG.gallery.forEach((g,i) => g.featured && fg.append(tile(g,i)));
   $("#homePackages").innerHTML = CONFIG.sessions.map(s => pkgCard(s,"home")).join("");
   $("#allPackages").innerHTML = CONFIG.sessions.map(s => pkgCard(s,"full")).join("");
   $("#payPackages").innerHTML = CONFIG.sessions.map(s => pkgCard(s,"pay")).join("");
